@@ -7,14 +7,9 @@ from sistem_siswa import (
     hapus_siswa,
     ubah_nilai_siswa
 )
+from storage import simpan_siswa, muat_siswa
 
-
-siswa1 = Siswa("Andi", 85)
-siswa2 = Siswa("Budi", 80)
-siswa3 = Siswa("Citra", 90)
-
-daftar_siswa = [siswa1, siswa2, siswa3]
-
+daftar_siswa = muat_siswa()
 
 while True:
     print("\n=== SISTEM DATA SISWA ===")
@@ -38,16 +33,18 @@ while True:
         nama = input("masukkan nama siswa: ")
         nilai= int(input("masukkan nilai siswa: "))
         tambah_siswa(daftar_siswa, nama, nilai)
+        simpan_siswa(daftar_siswa)
 
     elif pilihan == "4":
         nama_dicari = input("masukan nama siswa: ")
         nilai_baru = int(input("Masukan nilai siswa: "))
         ubah_nilai_siswa(daftar_siswa, nama_dicari, nilai_baru)
+        simpan_siswa(daftar_siswa)
 
     elif pilihan == "5":
         nama_dicari = input("Masukkan nama siswa: ")
         hapus_siswa(daftar_siswa, nama_dicari)
-
+        simpan_siswa(daftar_siswa)
     elif pilihan == "0":
         print("keluar dari program")
         break
